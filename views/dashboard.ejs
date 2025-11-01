@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard - Chamados</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <% include partials/header %>
+  <main style="padding:20px;max-width:1000px;margin:20px auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Chamados</h2>
+      <div>
+        <a href="/chamado/novo" class="btn">Novo Chamado</a>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Título</th>
+          <th>Status</th>
+          <th>Criação</th>
+          <th>Solicitante</th>
+          <th>Técnico</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% chamados.forEach(c => { %>
+          <tr>
+            <td><%= c.id %></td>
+            <td><a href="/chamado/<%= c.id %>"><%= c.titulo %></a></td>
+            <td><%= c.status %></td>
+            <td><%= new Date(c.dataCriacao).toLocaleString() %></td>
+            <td><%= c.usuarioNome %></td>
+            <td><%= c.tecnicoNome || '-' %></td>
+            <td>
+              <a href="/chamado/<%= c.id %>">Ver</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <% include partials/footer %>
+</body>
+</html>
+

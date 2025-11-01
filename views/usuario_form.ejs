@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= usuario ? 'Editar' : 'Novo' %> Usuário</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <% include partials/header %>
+  <main style="padding:20px;max-width:600px;margin:20px auto">
+    <h2><%= usuario ? 'Editar' : 'Novo' %> Usuário</h2>
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <form action="<%= usuario ? ('/admin/users/' + usuario.id + '/editar') : '/admin/users' %>" method="POST" style="display:flex;flex-direction:column;gap:8px">
+      <input name="nome" placeholder="Nome" value="<%= usuario ? usuario.nome : '' %>" required />
+      <input name="email" placeholder="Email" value="<%= usuario ? usuario.email : '' %>" required />
+      <input name="senha" placeholder="<%= usuario ? 'Deixe em branco para não alterar' : 'Senha' %>" type="password" />
+      <select name="tipo" required>
+        <option value="usuario" <%= usuario && usuario.tipo === 'usuario' ? 'selected' : '' %>>usuario</option>
+        <option value="tecnico" <%= usuario && usuario.tipo === 'tecnico' ? 'selected' : '' %>>tecnico</option>
+        <option value="admin" <%= usuario && usuario.tipo === 'admin' ? 'selected' : '' %>>admin</option>
+      </select>
+      <button type="submit"><%= usuario ? 'Salvar' : 'Criar' %></button>
+    </form>
+  </main>
+  <% include partials/footer %>
+</body>
+</html>

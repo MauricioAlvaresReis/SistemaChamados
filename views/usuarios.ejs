@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Usuários - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <% include partials/header %>
+  <main style="padding:20px;max-width:900px;margin:20px auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Usuários</h2>
+      <a href="/admin/users/novo" class="btn">Novo Usuário</a>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        <% usuarios.forEach(u => { %>
+          <tr>
+            <td><%= u.id %></td>
+            <td><%= u.nome %></td>
+            <td><%= u.email %></td>
+            <td><%= u.tipo %></td>
+            <td>
+              <a href="/admin/users/<%= u.id %>/editar">Editar</a>
+              <form action="/admin/users/<%= u.id %>/remover" method="POST" style="display:inline" onsubmit="return confirm('Remover usuário?')">
+                <button type="submit">Remover</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <% include partials/footer %>
+</body>
+</html>

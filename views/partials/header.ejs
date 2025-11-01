@@ -1,0 +1,15 @@
+<header style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:#222;color:#fff">
+  <div>
+    <strong>Sistema Chamados</strong>
+  </div>
+  <div>
+    <% if (user) { %>
+      Olá, <%= user.nome %> (<%= user.tipo %>) |
+      <a href="/dashboard" style="color:#fff;margin-left:10px">Chamados</a>
+      <% if (user.tipo === 'admin') { %> | <a href="/admin/users" style="color:#fff;margin-left:10px">Usuários</a> <% } %>
+      | <a href="/logout" style="color:#fff;margin-left:10px">Sair</a>
+    <% } else { %>
+      <a href="/" style="color:#fff">Login</a>
+    <% } %>
+  </div>
+</header>

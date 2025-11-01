@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chamado</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <% include partials/header %>
+  <main style="padding:20px;max-width:900px;margin:20px auto">
+    <% if (!chamado) { %>
+      <h2>Novo Chamado</h2>
+      <form action="/chamado" method="POST" style="display:flex;flex-direction:column;gap:8px">
+        <input name="titulo" placeholder="Título" required />
+        <textarea name="descricao" placeholder="Descrição" rows="6"></textarea>
+        <button type="submit">Abrir Chamado</button>
+      </form>
+    <% } else { %>
+      <h2>Chamado #<%= chamado.id %> - <%= chamado.titulo %></h2>
+      <p><strong>Status:</strong> <%= chamado.status %></p>
+      <p><strong>Solicitante:</strong> <%= chamado.usuarioNome %></p>
+      <p><strong>Técnico:</strong> <%= chamado.tecnicoNome || '-' %></p>
+      <p><strong>Criado em:</strong> <%= new Date(chamado.dataCriacao).toLocaleString() %></p>
+      <hr/>
+      <h3>Descrição</h3>
+      <p><%= chamado.descricao %></p>
+
+      <% if (user && (user.tipo === 'tecnico' || user.tipo === 'admin')) { %>
+        <hr/>
+        <h3>Editar Chamado</h3>
+        <form action="/chamado/<%= chamado.id %>/atualizar" method="POST" style="display:flex;flex-direction:column;gap:8px">
+          <input name="titulo" value="<%= chamado.titulo %>" required />
+          <textarea name="descricao" rows="4"><%= chamado.descricao %></textarea>
+          <select name="status">
+            <option value="aberto" <%= chamado.status === 'aberto' ? 'selected' : '' %>>aberto</option>
+            <option value="em andamento" <%= chamado.status === 'em andamento' ? 'selected' : '' %>>em andamento</option>
+            <option value="fechado" <%= chamado.status === 'fechado' ? 'selected' : '' %>>fechado</option>
+          </select>
+          <button type="submit">Salvar</button>
+        </form>
+      <% } %>
+
+      <hr/>
+      <h3>Atribuir técnico</h3>
+      <% if (tecnicos && tecnicos.length > 0 && (user.tipo === 'tecnico' || user.tipo === 'admin')) { %>
+        <form action="/chamado/<%= chamado.id %>/atribuir" method="POST">
+          <select name="tecnicoId">
+            <% tecnicos.forEach(t => { %>
+              <option value="<%= t.id %>" <%= (chamado.tecnicoId === t.id) ? 'selected' : '' %>><%= t.nome %></option>
+            <% }) %>
+          </select>
+          <button type="submit">Atribuir / Colocar em andamento</button>
+        </form>
+      <% } %>
+
+      <hr/>
+      <h3>Comentários</h3>
+      <div>
+        <% if (comentarios && comentarios.length > 0) { %>
+          <% comentarios.forEach(cm => { %>
+            <div class="comment">
+              <div><strong><%= cm.autor %></strong> - <small><%= new Date(cm.data).toLocaleString() %></small></div>
+              <div><%= cm.texto %></div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p>Sem comentários ainda.</p>
+        <% } %>
+      </div>
+
+      <form action="/chamado/<%= chamado.id %>/comentar" method="POST" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+        <textarea name="texto" rows="3" placeholder="Escreva um comentário..." required></textarea>
+        <button type="submit">Comentar</button>
+      </form>
+    <% } %>
+  </main>
+  <% include partials/footer %>
+</body>
+</html>
+s

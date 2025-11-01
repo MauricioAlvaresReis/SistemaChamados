@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - SistemaChamados</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main style="padding:20px;max-width:600px;margin:20px auto;text-align:center">
+    <h2>Login</h2>
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+    <form action="/login" method="POST" style="display:flex;flex-direction:column;gap:8px;align-items:center">
+      <input name="email" type="email" placeholder="Email" required style="width:100%;max-width:360px;padding:8px" />
+      <input name="senha" type="password" placeholder="Senha" required style="width:100%;max-width:360px;padding:8px" />
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+ <%- include('partials/footer') %>
+</body>
+</html>
